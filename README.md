@@ -1,18 +1,33 @@
-# Pandause Benchmarks
+<p align="center">
+  <img src="./assets/pandause-icon.png" alt="PandaUse" width="112" />
+</p>
 
-Reproducible evaluation harnesses, independent adversarial audits, and raw per-task JSON results for **[Pandause](https://github.com/panda-use/pandause)** (`stategraph-mcp`), the 3-layer state-graph computer-use MCP server for browsers, macOS, and Linux desktops.
+<h1 align="center">PandaUse Benchmarks</h1>
 
-Website: **[pandause.dev](https://pandause.dev)** | Engine & MCP Server: **[github.com/panda-use/pandause](https://github.com/panda-use/pandause)**
+<p align="center">
+  <strong>Reproducible harnesses, audited reports, and verified results across 800+ runs.</strong>
+</p>
 
-![Pandause Benchmarks: Speed & Cost](./assets/benchmarks-speed-cost.svg)
+<p align="center">
+  <a href="https://pandause.dev">Website</a> ·
+  <a href="https://github.com/panda-use/pandause">MCP Server</a> ·
+  <a href="https://www.npmjs.com/package/@pandause/pandause">npm</a> ·
+  <a href="https://pandause.dev/#enterprise">Enterprise</a>
+</p>
 
-![Pandause Benchmarks: Accuracy & Efficiency](./assets/benchmarks-accuracy-efficiency.svg)
+Reproducible evaluation harnesses, independent adversarial audits, and raw per-task JSON results for **[PandaUse](https://github.com/panda-use/pandause)**, the 3-layer state-graph computer-use MCP server for browsers, macOS, and Linux desktops.
+
+Note: Raw historical JSON logs and archived per-suite `AUDIT.md` / `results/*.md` snapshots retain their pre-rename `stategraph-mcp` labels for audit reproducibility.
+
+![PandaUse Benchmarks: Speed & Cost](./assets/benchmarks-speed-cost.svg)
+
+![PandaUse Benchmarks: Accuracy & Efficiency](./assets/benchmarks-accuracy-efficiency.svg)
 
 ---
 
 ## Summary Across 6 Audited Suites (800+ Verified Runs)
 
-Every Pandause cost figure below meters **100% of host calling-LLM tokens plus 100% of Layer 2 Decision Model tokens**, alongside independent SQLite zero-PII audits.
+Every PandaUse cost figure below meters **100% of host calling-LLM tokens plus 100% of Layer 2 Decision Model tokens**, alongside independent SQLite zero-PII audits.
 
 | Suite | Scope & Model | Baseline Compared | Accuracy / Score | Speed & Tool Reduction | Token & Cost Efficiency |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -24,15 +39,15 @@ Every Pandause cost figure below meters **100% of host calling-LLM tokens plus 1
 | **[BU Bench V2.1](./03-bu-bench-v2/)** | 90 simultaneous 3-way MCP runs (`gpt-5.4-mini`) + 60 paired local headless `bcode` runs (`gpt-6.2-sol`) | `@playwright/mcp`, `chrome-devtools-mcp`, & Browser Use `bcode 0.1.20` | **#1 3-way: 26.3** (`24.9` Cold / `27.7` Warm) vs `22.3` PW / `22.2` CDT<br>**+5.23 pts** vs `bcode` (`58.6` vs `53.3`) | **2.32x faster** vs CDT (`29.7s` vs `68.9s`, `p=0.0047`)<br>**1.89x fewer browser calls** (`p=0.0000`) & **7.5x fewer screenshots** (`p=0.0000`) vs `bcode` | **5.34x fewer calling tok** & **2.19x cheaper** vs CDT (`p=0.0001`)<br>**4.2x fewer uncached tok** vs `bcode` (`p=0.0097`), `0` PII |
 | **[Parameterized Live-Web Suite](./04-webvoyager-mcp/)** | 45 simultaneous runs across ArXiv, Coursera, HuggingFace, GitHub, and Wikipedia, `gemini-3.8-flash` | `@playwright/mcp` & `chrome-devtools-mcp` | **#1 SR: 100.0% (15/15)** vs `80.0%` PW / `93.3%` CDT | **1.67-1.98x faster** overall (`37.59s` vs `62.63s`/`74.24s`)<br>**2.57-2.90x fewer** LLM calls (`5.27` vs `15.27`/`13.53`) | **1.87-2.89x fewer** input tok<br>**1.70-2.12x lower** Cost/Pass @ 90% cache |
 
-*\*MiniWoB++ disclosure: `@playwright/mcp` and `chrome-devtools-mcp` ran with arbitrary JavaScript `eval` enabled (invoked 218 times across 200 runs); `stategraph-mcp` ran without JS `eval` in that sweep and encountered 2 Gemini daily quota `429` aborts on Warm (giving `92.0%` All-100, `93.9%` Exec-98, and `100%` on Cold 20/20 and Pure L1 54/54).*
+*\*MiniWoB++ disclosure: `@playwright/mcp` and `chrome-devtools-mcp` ran with arbitrary JavaScript `eval` enabled (invoked 218 times across 200 runs); PandaUse ran without JS `eval` in that sweep and encountered 2 Gemini daily quota `429` aborts on Warm (giving `92.0%` All-100, `93.9%` Exec-98, and `100%` on Cold 20/20 and Pure L1 54/54).*
 
 ---
 
 ## Architecture Overview
 
-![Pandause 3-Layer State Graph Architecture](./assets/architecture.svg)
+![PandaUse 3-Layer State Graph Architecture](./assets/architecture.svg)
 
-Pandause compiles UI navigation into a local, zero-PII SQLite state graph with three execution layers:
+PandaUse compiles UI navigation into a local, zero-PII SQLite state graph with three execution layers:
 
 1. **Layer 1 (Graph Replay):** Deterministic Dijkstra replay over structurally matched UI states in ~50-400 ms with **0 LLM calls** and **$0 token cost**.
 2. **Layer 2 (System-1 Decision):** Resolves fuzzy screens, drifted locators, and branches via a calibrated zero-output-token decision model (**Baseten Bison** default, plus Google and OpenAI providers) gated by a binary irreversibility safety check.
@@ -94,7 +109,7 @@ Pandause compiles UI navigation into a local, zero-PII SQLite state graph with t
 
 ## Reproducing Results
 
-### 1. Run Pandause Locally via MCP
+### 1. Run PandaUse Locally via MCP
 
 ```bash
 npx -y @pandause/pandause
