@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.db
+*.db-wal
+*.db-shm
+.env
+traces/
+dbs_*/
+stategraph-mcp*
+pandause
+.venv/
+.DS_Store
